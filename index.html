@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Christmas Friend Reveal</title>
+<style>:root{--bg:#fff7f0;--card:#fff;--tx:#2b1a1a;--ac:#c0392b;--gr:#1e7a46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1214;--card:#2a1d20;--tx:#fbeee6;--ac:#ff6b5b;--gr:#5fd18d}}
+:root[data-theme="dark"]{--bg:#1a1214;--card:#2a1d20;--tx:#fbeee6;--ac:#ff6b5b;--gr:#5fd18d}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.c{background:var(--card);max-width:380px;width:100%;border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.15);border-top:6px solid var(--ac)}
+.e{font-size:56px}h1{font-size:22px;margin:8px 0}p{opacity:.8}button{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:600;margin-top:12px}
+.n{font-size:32px;font-weight:800;color:var(--gr);margin:16px 0}.hide{display:none}</style></head><body><div class="c">
+<div id="a"><div class="e">🎁</div><h1>Christmas Friend Reveal</h1><p>Open the personal link you were sent.</p></div>
+<div id="b" class="hide"><div class="e">🎄</div><h1 id="hi"></h1><p>Your Christmas friend is a secret. Ready?</p><button id="btn">Reveal my friend</button></div>
+<div id="r" class="hide"><div class="e">🎅</div><p>You are gifting to</p><div class="n" id="nm"></div><p>Shh, keep it a secret! 🤫</p></div></div>
+<script>
+const B=["kmfuT90FQ9RFWuTpJTy5Tt/ChPjWT/JA8OqWCHBBbtf/CGPXNrRSRy9R/gpBxDbmjCy/I/e5UrHgBrCKVPsu+WaoTA==", "j8pTx+tciGfBCQg+uZ8AqqUJOM/XmHd4eneMMN3xl2Lv/hd6Dyas4pUqO/3SLijrkACLnBLm6e9UV7u32iLzQQ==", "QkTPmMNAxG2BncvXAJhJqle9KtHNiAaFQICFUy6YSZWFqsq3QogtVbbfr+XYhGv669Dy8FGHxIu7drrNw/I87loIaalIi/E=", "9vxc2Y/48QtS+JcGJB3Gdq/iFAYDJu6jq6hBTmlYga/cusQx6zvKh5fVg7V9eB+vSdQXw/d/zdLEmV+Ofw==", "Wkk6fji83X2MtptIBcbcfKdTqmOwcTyCzuL98hbKHxZRpz1Zv7nVY1+ZZHHvV9dlKayX0S4WQd+yPBBGnCe+PH/zREVkVGNvGtkKw//f", "0yemaB0UngP2hS7jst0SZBBV+s+ZcF+jalv21Gw6TTV2EVpPLkkgiEhmfBZsNhOXRsn0LxftZJ7mzyMFl+I2HZPc8Q==", "XGrcqQrZP4ztmjBL7ba+dc2uYh4lQFKwPd5GsRBG1i6u3cE5q/Q0DVGhS45rxQ0uhq/LArPvOPEYFtPnmlevDfZ7l2/X3XwdfP2+XF0=", "8NY2u0ShQO28uPKP5GA+toprJTwVw9gqQsy/iIdPuEFZRiu7DOf/j0742rUoFVBYSH6NU76gfxEVeB9i", "UCWX3XmDwKj3s/kC6US538csXcjaPhBvI4GochPQVzm8+G/2qp6ZJU2v8/rMB2ShWpvNQndQuAoaUtknkGZa9HVQPXfV", "aCGjEky5qPlKsStGX2Xo0y/R3hddgGBF7lQ+Or4RS1VSq4auj1t8ubFtnWM+7NXz/4M+82VYL8Trg5oPonJltha1O0U+agPZ3w==", "MsFMYvRRGu+V4RZAeYMgsxcOlCXBh6AzyaI7zmRa2jYDGBReZ5UqaYcJRaMNpFan8UaSUfzDGrrTwVShWo9eyJlk2MXQjFbbGUWf7lY="];
+async function dec(t,b){const r=Uint8Array.from(atob(b),c=>c.charCodeAt(0));const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k,r.slice(12))));}
+async function go(){const t=location.hash.slice(1);const s=id=>document.getElementById(id).classList;['a','b','r'].forEach(i=>s(i).add('hide'));
+for(const b of B){try{const d=await dec(t,b);document.getElementById('hi').textContent='Hi '+d.o+'!';s('b').remove('hide');
+document.getElementById('btn').onclick=()=>{document.getElementById('nm').textContent=d.f;s('b').add('hide');s('r').remove('hide')};return}catch(e){}}
+s('a').remove('hide')}
+addEventListener('hashchange',go);go();
+</script></body></html>
