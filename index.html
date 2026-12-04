@@ -1,20 +1,96 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Christmas Friend Reveal</title>
-<style>:root{--bg:#fff7f0;--card:#fff;--tx:#2b1a1a;--ac:#c0392b;--gr:#1e7a46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1214;--card:#2a1d20;--tx:#fbeee6;--ac:#ff6b5b;--gr:#5fd18d}}
-:root[data-theme="dark"]{--bg:#1a1214;--card:#2a1d20;--tx:#fbeee6;--ac:#ff6b5b;--gr:#5fd18d}
-html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-.c{background:var(--card);max-width:380px;width:100%;border-radius:20px;padding:32px 24px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.15);border-top:6px solid var(--ac)}
-.e{font-size:56px}h1{font-size:22px;margin:8px 0}p{opacity:.8}button{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:17px;font-weight:600;margin-top:12px}
-.n{font-size:32px;font-weight:800;color:var(--gr);margin:16px 0}.hide{display:none}</style></head><body><div class="c">
-<div id="a"><div class="e">🎁</div><h1>Christmas Friend Reveal</h1><p>Open the personal link you were sent.</p></div>
-<div id="b" class="hide"><div class="e">🎄</div><h1 id="hi"></h1><p>Your Christmas friend is a secret. Ready?</p><button id="btn">Reveal my friend</button></div>
-<div id="r" class="hide"><div class="e">🎅</div><p>You are gifting to</p><div class="n" id="nm"></div><p>Shh, keep it a secret! 🤫</p></div></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d1f1a"><title>Christmas Friend Reveal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:#fff4e8;background:radial-gradient(ellipse at 50% 0%,#24503f 0%,#10261f 45%,#160a0f 100%);display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));overflow:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;padding-top:env(safe-area-inset-top);z-index:4;pointer-events:none}
+.lights:before{content:"";position:absolute;top:calc(env(safe-area-inset-top) + 2px);left:0;right:0;height:2px;background:#2a2a2a}
+.lights i{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:4px;animation:tw 1.6s ease-in-out infinite;position:relative}
+.lights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 14px 3px #ff4d4d}
+.lights i:nth-child(4n+2){background:#ffd45a;box-shadow:0 0 14px 3px #ffd45a;animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#4dff94;box-shadow:0 0 14px 3px #4dff94;animation-delay:.8s}
+.lights i:nth-child(4n){background:#5ab8ff;box-shadow:0 0 14px 3px #5ab8ff;animation-delay:1.2s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.wrap{position:relative;z-index:6;width:100%;max-width:400px;text-align:center}
+.hide{display:none!important}
+h1{font-family:"Mountains of Christmas",Georgia,serif;font-size:42px;line-height:1.1;margin:0 0 6px;color:#ffe29a;text-shadow:0 2px 14px rgba(255,200,80,.35)}
+.sub{font-size:17px;opacity:.85;margin:0 0 18px}
+.hint{font-size:15px;opacity:.75;margin-top:22px;transition:opacity .4s;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.gift{all:unset;display:block;position:relative;width:190px;height:190px;margin:10px auto 0;cursor:pointer;animation:float 3s ease-in-out infinite}
+.gift:focus-visible{outline:3px solid #ffe29a;outline-offset:8px;border-radius:16px}
+@keyframes float{50%{transform:translateY(-10px)}}
+.glow{position:absolute;left:50%;top:40%;width:20px;height:20px;border-radius:50%;background:radial-gradient(#fff6c8,rgba(255,220,120,0));transform:translate(-50%,-50%) scale(0);opacity:0}
+.box{position:absolute;bottom:0;left:14px;right:14px;height:118px;border-radius:10px;background:linear-gradient(135deg,#e8453d,#a81f1a);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.box:before,.lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:28px;margin-left:-14px;background:linear-gradient(90deg,#f6c340,#ffe48a,#f6c340)}
+.lid{position:absolute;left:4px;right:4px;top:42px;height:52px;border-radius:10px;background:linear-gradient(135deg,#f05a52,#b8261f);z-index:2;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .9s;box-shadow:0 6px 12px rgba(0,0,0,.3)}
+.bow{position:absolute;top:-30px;left:50%;width:64px;height:38px;margin-left:-32px}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:32px;height:32px;border:8px solid #ffd45a;border-radius:60% 60% 0 60%}
+.bow:before{left:-4px;transform:rotate(-8deg)}
+.bow:after{right:-4px;transform:scaleX(-1) rotate(-8deg)}
+.gift.shake{animation:shake .6s}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.gift.open{animation:none}
+.gift.open .lid{transform:translateY(-120px) rotate(-22deg);opacity:0}
+.gift.open .glow{animation:glow 1s ease-out forwards}
+@keyframes glow{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(14);opacity:0}}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,226,154,.35);border-radius:26px;padding:34px 22px 28px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(30px);opacity:0}}
+.santa{font-size:60px;animation:float 3s ease-in-out infinite}
+.lbl{font-size:16px;opacity:.85;margin:6px 0 8px}
+.name{font-family:"Mountains of Christmas",Georgia,serif;font-size:44px;line-height:1.1;margin:6px 0 14px;word-break:break-word;background:linear-gradient(90deg,#ffe29a,#fff,#ffcf5a,#fff,#ffe29a);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sec{font-size:15px;opacity:.85}
+.btn{all:unset;cursor:pointer;margin-top:20px;padding:11px 24px;border-radius:999px;border:1px solid rgba(255,226,154,.55);color:#ffe29a;font-weight:700;font-size:15px}
+.btn:active{background:rgba(255,226,154,.15)}
+.bad .emo{font-size:52px}
+@media(max-height:620px){.gift{width:150px;height:150px;transform-origin:top}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main class="wrap">
+<div id="loading"><div class="santa">🎄</div><p class="sub">Unwrapping…</p></div>
+<div id="gift-v" class="hide"><h1 id="hi"></h1><p class="sub">Your Christmas friend is waiting</p>
+<button class="gift" id="gift" aria-label="Open your gift"><div class="glow"></div><div class="box"></div><div class="lid"><div class="bow"></div></div></button>
+<div class="hint" id="hint">Tap the gift to open it 🎁</div></div>
+<div id="reveal" class="hide"><div class="card"><div class="santa">🎅</div><div class="lbl">You are the Secret Santa for</div><div class="name" id="nm"></div><div class="sec">Shh… keep it a secret 🤫<br>Merry Christmas! 🎄</div><button class="btn" id="again">Hide name</button></div></div>
+<div id="bad" class="hide bad"><div class="card"><div class="emo">🔒</div><h1 style="font-size:30px">Oops!</h1><p class="sub">This link doesn't look right. Please ask for your personal link again.</p></div></div>
+</main>
 <script>
 const B=["kmfuT90FQ9RFWuTpJTy5Tt/ChPjWT/JA8OqWCHBBbtf/CGPXNrRSRy9R/gpBxDbmjCy/I/e5UrHgBrCKVPsu+WaoTA==", "j8pTx+tciGfBCQg+uZ8AqqUJOM/XmHd4eneMMN3xl2Lv/hd6Dyas4pUqO/3SLijrkACLnBLm6e9UV7u32iLzQQ==", "QkTPmMNAxG2BncvXAJhJqle9KtHNiAaFQICFUy6YSZWFqsq3QogtVbbfr+XYhGv669Dy8FGHxIu7drrNw/I87loIaalIi/E=", "9vxc2Y/48QtS+JcGJB3Gdq/iFAYDJu6jq6hBTmlYga/cusQx6zvKh5fVg7V9eB+vSdQXw/d/zdLEmV+Ofw==", "Wkk6fji83X2MtptIBcbcfKdTqmOwcTyCzuL98hbKHxZRpz1Zv7nVY1+ZZHHvV9dlKayX0S4WQd+yPBBGnCe+PH/zREVkVGNvGtkKw//f", "0yemaB0UngP2hS7jst0SZBBV+s+ZcF+jalv21Gw6TTV2EVpPLkkgiEhmfBZsNhOXRsn0LxftZJ7mzyMFl+I2HZPc8Q==", "XGrcqQrZP4ztmjBL7ba+dc2uYh4lQFKwPd5GsRBG1i6u3cE5q/Q0DVGhS45rxQ0uhq/LArPvOPEYFtPnmlevDfZ7l2/X3XwdfP2+XF0=", "8NY2u0ShQO28uPKP5GA+toprJTwVw9gqQsy/iIdPuEFZRiu7DOf/j0742rUoFVBYSH6NU76gfxEVeB9i", "UCWX3XmDwKj3s/kC6US538csXcjaPhBvI4GochPQVzm8+G/2qp6ZJU2v8/rMB2ShWpvNQndQuAoaUtknkGZa9HVQPXfV", "aCGjEky5qPlKsStGX2Xo0y/R3hddgGBF7lQ+Or4RS1VSq4auj1t8ubFtnWM+7NXz/4M+82VYL8Trg5oPonJltha1O0U+agPZ3w==", "MsFMYvRRGu+V4RZAeYMgsxcOlCXBh6AzyaI7zmRa2jYDGBReZ5UqaYcJRaMNpFan8UaSUfzDGrrTwVShWo9eyJlk2MXQjFbbGUWf7lY="];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 async function dec(t,b){const r=Uint8Array.from(atob(b),c=>c.charCodeAt(0));const k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k,r.slice(12))));}
-async function go(){const t=location.hash.slice(1);const s=id=>document.getElementById(id).classList;['a','b','r'].forEach(i=>s(i).add('hide'));
-for(const b of B){try{const d=await dec(t,b);document.getElementById('hi').textContent='Hi '+d.o+'!';s('b').remove('hide');
-document.getElementById('btn').onclick=()=>{document.getElementById('nm').textContent=d.f;s('b').add('hide');s('r').remove('hide')};return}catch(e){}}
-s('a').remove('hide')}
-addEventListener('hashchange',go);go();
+function show(id){['loading','gift-v','reveal','bad'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+let me=null,opened=false,timers=[];
+function reset(){timers.forEach(clearTimeout);timers=[];opened=false;$('gift').classList.remove('open','shake');$('hint').style.opacity='';}
+async function init(){reset();me=null;const t=decodeURIComponent(location.hash.slice(1));
+ if(t&&window.crypto&&crypto.subtle){for(const b of B){try{me=await dec(t,b);break}catch(e){}}}
+ if(!me){show('bad');return}
+ $('hi').textContent='Hi '+me.o+'!';show('gift-v')}
+function openGift(){if(opened||!me)return;opened=true;const g=$('gift');g.classList.add('shake');
+ timers.push(setTimeout(()=>{g.classList.remove('shake');g.classList.add('open');$('hint').style.opacity=0;burst(60)},600));
+ timers.push(setTimeout(()=>{$('nm').textContent=me.f;show('reveal');burst(150)},1600))}
+$('gift').onclick=openGift;
+$('again').onclick=()=>{reset();show('gift-v')};
+addEventListener('hashchange',init);
+// snow + confetti
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2),flakes=[],bits=[];
+function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
+addEventListener('resize',size);size();
+for(let i=0;i<60;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,p:Math.random()*6});
+const cols=['#ff4d4d','#ffd45a','#4dff94','#5ab8ff','#ffffff','#ff8ad8'];
+function burst(n){if(reduce)return;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=6+Math.random()*9;bits.push({x:W/2,y:H*.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:5+Math.random()*6,h:3+Math.random()*5,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:0})}}
+function loop(){cx.clearRect(0,0,W,H);
+ cx.fillStyle='rgba(255,255,255,.8)';
+ for(const f of flakes){f.y+=f.s;f.p+=.02;f.x+=Math.sin(f.p)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()}
+ for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.vy+=.28;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life++;
+  if(b.y>H+20||b.life>260){bits.splice(i,1);continue}
+  cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.globalAlpha=Math.max(0,1-b.life/260);cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore()}
+ requestAnimationFrame(loop)}
+if(!reduce)loop();
+init();
 </script></body></html>
